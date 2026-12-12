@@ -19,7 +19,7 @@
         />
         <div class="logo__title"><span>Simplified</span> Flix</div>
       </div>
-      <form class="search-form" id="searchForm">
+<form class="search-form" id="searchForm" onsubmit="event.preventDefault()">
         <div class="search-form__group">
           <input
             class="search-form__input"
@@ -127,8 +127,6 @@
           Movie Poster<br />Not Available
         </div>
         <!-- replace the hardcoded values above with dynamic data from your API.  Hint: use .map -->
-      <div class="movies"></div>
-      
       </div>
 
     </main>

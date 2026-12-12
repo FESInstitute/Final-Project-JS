@@ -1,5 +1,5 @@
 // const API_KEY = "9d83b0e1";
-const moviesWrapper = document.querySelector(".movies");
+const moviesWrapper = document.querySelector(".movies-grid");
 
 // console.log(moviesWrapper);
 
@@ -22,11 +22,11 @@ function renderMovies(movies) {
     console.log(movies);
     moviesWrapper.innerHTML = movies.map((movie) => {
       return `<div class="movie">
-<img src="$(movie.Poster)" alt="$(movie.Title)">
+<img src="${movie.Poster}" alt="${movie.Title}">
  <h2>${movie.Title}</h2>
   <h4>${movie.Year}</h4> 
   <button>Learn More</button>
 </div>`;
-    });
+  }).join("");
 }
 
