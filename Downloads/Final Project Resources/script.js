@@ -35,7 +35,7 @@ function renderMovies(movies) {
 
 function sortMovies(event) {
 const sortBy = event.target.value;
-const sorted = [...currentMovies];
+const sorted = [...currentSearchTerm];
 
 if (sortBy === "a-z") {
     sorted.sort((a, b) => a.Title.localeCompare(b.Title));
