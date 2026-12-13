@@ -1,14 +1,18 @@
 // const API_KEY = "9d83b0e1";
 const moviesWrapper = document.querySelector(".movies-grid");
+const nameWrapper = document.querySelector(".resultsInfo");
+let currentSearchTerm = [];
 
 // console.log(moviesWrapper);
 
 async function getMovies(searchTerm) {
+    nameWrapper.innerHTML = `<span>Showing: </span>${searchTerm}`;
 const promise = await fetch(
     `https://www.omdbapi.com/?apikey=9d83b0e1&s=${searchTerm}`
 );
 const data = await promise.json();
-renderMovies(data.Search);
+currentSearchTerm = data.Search.slice(0, 6);
+renderMovies(currentSearchTerm);
 }
 
 
@@ -30,3 +34,18 @@ function renderMovies(movies) {
   }).join("");
 }
 
+function sortMovies(event) {
+const sortBy = event.target.value;
+const sorted = [...currentMovies];
+
+if (sortBy === "a-z") {
+    sorted.sort((a, b) => a.Title.localeCompare(b.Title));
+} else if (sortBy === "z-a") {
+    sorted.sort((a, b) => b.Title.localeCompare(a.Title));
+} else if (sortBy === "newest") {
+    sorted.sort((a, b) => b.Year - a.Year);
+} else if (sortBy === "oldest") {
+    sorted.sort((a, b) => a.Year - b.Year);
+}
+renderMovies(sorted);
+}
