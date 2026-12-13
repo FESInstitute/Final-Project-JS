@@ -3,7 +3,6 @@ const moviesWrapper = document.querySelector(".movies-grid");
 const nameWrapper = document.querySelector(".resultsInfo");
 let currentSearchTerm = [];
 
-// console.log(moviesWrapper);
 
 async function getMovies(searchTerm) {
     nameWrapper.innerHTML = `<span>Showing: </span>${searchTerm}`;
@@ -43,9 +42,10 @@ if (sortBy === "a-z") {
 } else if (sortBy === "z-a") {
     sorted.sort((a, b) => b.Title.localeCompare(a.Title));
 } else if (sortBy === "newest") {
-    sorted.sort((a, b) => b.Year - a.Year);
+    sorted.sort((a, b) => parseInt(b.Year) - parseInt(a.Year));
 } else if (sortBy === "oldest") {
-    sorted.sort((a, b) => a.Year - b.Year);
+    sorted.sort((a, b) => parseInt(a.Year) - parseInt(b.Year));
 }
+
 renderMovies(sorted);
 }
