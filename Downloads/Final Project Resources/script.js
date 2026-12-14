@@ -24,10 +24,10 @@ function onSearchChange(event) {
 function renderMovies(movies) {
     console.log(movies);
     moviesWrapper.innerHTML = movies.map((movie) => {
-      return `<div class="movie">
-<img src="${movie.Poster}" alt="${movie.Title}">
- <h2>${movie.Title}</h2>
-  <h4>${movie.Year}</h4> 
+   return `<div class="movie-card">
+  <img class="movie-card__img" src="${movie.Poster}" alt="${movie.Title}">
+  <h2 class="movie-card__title">${movie.Title}</h2>
+  <p class="movie-card__year">${movie.Year}</p>
   <button>Learn More</button>
 </div>`;
   }).join("");
