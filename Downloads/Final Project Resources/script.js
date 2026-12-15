@@ -3,6 +3,19 @@ const moviesWrapper = document.querySelector(".movies-grid");
 const nameWrapper = document.querySelector(".resultsInfo");
 let currentSearchTerm = [];
 
+const startHtml = `<div class="movie-card">
+<img class="initial-img" src="https://media.tenor.com/On7kvXhzml4AAAAj/loading-gif.gif" alt="loading">
+<h2 class="img__text">Start your search inside our library!</h2>
+</div>`;
+
+const loadingHtml = `<div class="movie-card">
+<h2 class="img__text">Loading...</h2>
+</div>`;
+
+const errorHtml = `<div class="movie-card">
+<img class="error__img" src="assets/error.png" alt="error">
+<h2 class="error__text">Oops! Something went wrong. Please try again later.</h2>
+</div>`;
 
 async function getMovies(searchTerm) {
     nameWrapper.innerHTML = `<span>Showing: </span>${searchTerm}`;
