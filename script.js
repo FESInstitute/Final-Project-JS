@@ -4,11 +4,11 @@ const nameWrapper = document.querySelector(".resultsInfo");
 let currentSearchTerm = [];
 
 const startHtml = `<div class="movie-card">
-<img class="initial-img" src="https://media.tenor.com/On7kvXhzml4AAAAj/loading-gif.gif" alt="loading">
 <h2 class="img__text">Start your search inside our library!</h2>
 </div>`;
 
 const loadingHtml = `<div class="movie-card">
+<img class="initial-img" src="https://media.tenor.com/On7kvXhzml4AAAAj/loading-gif.gif" alt="loading">
 <h2 class="img__text">Loading...</h2>
 </div>`;
 
@@ -19,6 +19,7 @@ const errorHtml = `<div class="movie-card">
 
 async function getMovies(searchTerm) {
     nameWrapper.innerHTML = `<span>Showing: </span>${searchTerm}`;
+    moviesWrapper.innerHTML = loadingHtml;
 const promise = await fetch(
     `https://www.omdbapi.com/?apikey=9d83b0e1&s=${searchTerm}`
 );
