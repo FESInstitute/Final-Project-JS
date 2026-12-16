@@ -17,17 +17,24 @@ const errorHtml = `<div class="movie-card">
 <h2 class="error__text">Oops! Something went wrong. Please try again later.</h2>
 </div>`;
 
+
 async function getMovies(searchTerm) {
     nameWrapper.innerHTML = `<span>Showing: </span>${searchTerm}`;
     moviesWrapper.innerHTML = loadingHtml;
-const promise = await fetch(
+
+
+try {
+   const promise = await fetch(
     `https://www.omdbapi.com/?apikey=9d83b0e1&s=${searchTerm}`
 );
-const data = await promise.json();
-currentSearchTerm = data.Search.slice(0, 6);
-renderMovies(currentSearchTerm);
-}
+    const data = await promise.json();
+    currentSearchTerm = data.Search.slice(0, 6);
+    renderMovies(currentSearchTerm);
+} catch (error) {
+    moviesWrapper.innerHTML = errorHtml;
 
+}
+}
 
 
 function onSearchChange(event) {
